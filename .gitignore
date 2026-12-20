@@ -2,3 +2,5 @@
 *.blend1
 *.blend2
 build/
+/EFB/build/
+/plugins/EFB/mac_x64/EFB.xpl
