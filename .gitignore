@@ -4,3 +4,6 @@
 build/
 /EFB/build/
 /plugins/EFB/mac_x64/EFB.xpl
+
+.idea/
+**/.idea/
