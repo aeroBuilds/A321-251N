@@ -1,4 +1,4 @@
----@diagnostic disable: undefined-global
+---@diagnostic disable: undefined-global, missing-fields
 
 --*************************************************************************************--
 --**                              SCRIPT INFORMATION                                 **--
@@ -16,24 +16,34 @@
 
 local pfd_display = {}
 
-local backgrounds = {}
+local sprites = {}
 
 local frames = {}
 
-backgrounds.sky = sasl.gl.loadImage(
-    moduleDirectory .. "/Custom Module/PFD/assets/backgrounds/sky_static.png"
+local masks = {}
+
+local overlay = {}
+
+overlay.tapes = sasl.gl.loadImage(
+    moduleDirectory .. "/Custom Module/PFD/assets/textures/pfd_tapes_bg.png"
 )
 
-backgrounds.ground = sasl.gl.loadImage(
-    moduleDirectory .. "/Custom Module/PFD/assets/backgrounds/ground_static.png"
+masks.pfd = sasl.gl.loadImage(
+    moduleDirectory .. "/Custom Module/PFD/assets/masks/pfd_mask.png"
 )
 
 frames.pfd_frame = sasl.gl.loadImage(
-    moduleDirectory .. "/Custom Module/PFD/assets/frames/pfd_frame.png"
+    moduleDirectory .. "/Custom Module/PFD/assets/frames/pfd_frame_v2.png"
 )
 
--- pfd_frame.png is 894 x 894; the context window is half that (447 x 447)
--- The PNG is therefore 2x supersampled and scales to fit the window perfectly
+sprites.sky = sasl.gl.loadImage(
+    moduleDirectory .. "/Custom Module/PFD/assets/backgrounds/sky_static.png"
+)
+
+sprites.ground = sasl.gl.loadImage(
+    moduleDirectory .. "/Custom Module/PFD/assets/backgrounds/ground_static.png"
+)
+
 local PFD_W = 447
 local PFD_H = 447
 
@@ -42,9 +52,6 @@ local PFD_H = 447
 --**                                 INITIALIZATION                                  **--
 --*************************************************************************************--
 
--- Background component: draws the frame texture every frame static background
--- noBackground = true in the context window means there is no default
--- rectangle underneath; this PNG is THE background
 local background = {
     position = { 0, 0, PFD_W, PFD_H },
     size = { PFD_W, PFD_H },
@@ -52,11 +59,31 @@ local background = {
     components = {},
     update = function() end,
     draw = function(comp)
-        sasl.gl.drawTexture(frames.pfd_frame, 0, 0, comp.size[1], comp.size[2], { 1, 1, 1, 1 })
-    end,
+        sasl.gl.drawTexture(
+            frames.pfd_frame,
+            0, 0,
+            comp.size[1], comp.size[2],
+            { 1, 1, 1, 1 }
+        )
+    end
 }
 
--- PFD context window: 447 x 447, pfd_frame.png is THE background
+local tapes_overlay = {
+    position = { 0, 0, PFD_W, PFD_H },
+    size = { PFD_W, PFD_H },
+    visible = true,
+    components = {},
+    update = function() end,
+    draw = function(comp)
+        sasl.gl.drawTexture(
+            overlay.tapes,
+            0, 0,
+            comp.size[1], comp.size[2],
+            { 1, 1, 1, 1 }
+        )
+    end
+}
+
 pfd_display.window = contextWindow {
     name = "PFD",
     position = { 0, 0, PFD_W, PFD_H },
@@ -66,7 +93,7 @@ pfd_display.window = contextWindow {
     noBackground = true,
     noResize = true,
     proportional = false,
-    components = { background },
+    components = { background, tapes_overlay },
 }
 
 function pfd_display.init()

@@ -41,7 +41,7 @@ end
 --*************************************************************************--
 
 function pfd.update()
-    -- PFD per-frame update (placeholder for PFD logic)
+    -- PFD per-frame update placeholder
 end
 
 
