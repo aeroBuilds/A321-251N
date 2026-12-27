@@ -51,6 +51,10 @@ local sprites = {
     )
 }
 
+local attitude = request(
+    moduleDirectory .. "/Custom Module/PFD/attitude"
+)
+
 
 --*************************************************************************************--
 --**                            PFD CANVAS COMPONENT                                 **--
@@ -58,16 +62,6 @@ local sprites = {
 
 local pfdCanvasComponent = loadComponent("pfd_canvas", function ()
     fbo = true
-
-    local function drawAttitude()
-        sasl.gl.drawMaskStart()
-        sasl.gl.drawTexture(masks.attitude, 0, 0, PFD_W, PFD_H, DRAW_COLOR)
-        sasl.gl.drawUnderMask(false)
-
-        sasl.gl.drawTexture(sprites.sky, 0, PFD_H / 2, PFD_W, PFD_H / 2, DRAW_COLOR)
-        sasl.gl.drawTexture(sprites.ground, 0, 0, PFD_W, PFD_H / 2, DRAW_COLOR)
-        sasl.gl.drawMaskEnd()
-    end
 
     local function drawTapes()
         sasl.gl.drawMaskStart()
@@ -81,10 +75,11 @@ local pfdCanvasComponent = loadComponent("pfd_canvas", function ()
     function draw()
          sasl.gl.drawTexture(frames.pfd_frame, 0, 0, PFD_W, PFD_H, DRAW_COLOR)
 
-         drawAttitude()
+         attitude.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
          drawTapes()
     end
 end )
+
 
 --*************************************************************************************--
 --**                                 INITIALIZATION                                  **--
