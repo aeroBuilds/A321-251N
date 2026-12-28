@@ -30,9 +30,13 @@ local pfdScripts = {
 --**                              INITIALIZATION                         **--
 --*************************************************************************--
 
--- Import every PFD script, one by one
+local pfd_display = nil
+
 for _, script in ipairs(pfdScripts) do
-    request(moduleDirectory .. "/" .. script)
+    local mod = request(moduleDirectory .. "/" .. script)
+    if script == "Custom Module/PFD/pfd_display" then
+        pfd_display = mod
+    end
 end
 
 
@@ -41,7 +45,9 @@ end
 --*************************************************************************--
 
 function pfd.update()
-    -- PFD per-frame update placeholder
+    if pfd_display and pfd_display.update then
+        pfd_display.update()
+    end
 end
 
 

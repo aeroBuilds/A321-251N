@@ -43,17 +43,18 @@ local frames = {
 }
 
 local sprites = {
-    sky = sasl.gl.loadImage(
-        moduleDirectory .. "/Custom Module/PFD/assets/backgrounds/sky_static.png"
-    ),
-    ground = sasl.gl.loadImage(
-        moduleDirectory .. "/Custom Module/PFD/assets/backgrounds/ground_static.png"
+    attitude_bg = sasl.gl.loadImage(
+        moduleDirectory .. "/Custom Module/PFD/assets/backgrounds/attitude_bg.png"
     )
 }
 
 local attitude = request(
     moduleDirectory .. "/Custom Module/PFD/attitude"
 )
+
+local UPDATE_INTERVAL = 1 / 60   -- 60 FPS attitude dataref update
+local updateTimer = sasl.createTimer()
+sasl.startTimer(updateTimer)
 
 
 --*************************************************************************************--
@@ -111,7 +112,10 @@ function pfd_display.init()
 end
 
 function pfd_display.update()
-    -- Update PFD logic or drawing calls
+    if sasl.getElapsedSeconds(updateTimer) >= UPDATE_INTERVAL then
+        attitude.update()
+        sasl.resetTimer(updateTimer)
+    end
 end
 
 
