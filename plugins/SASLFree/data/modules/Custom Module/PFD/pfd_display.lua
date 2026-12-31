@@ -45,6 +45,9 @@ local frames = {
 local sprites = {
     attitude_bg = sasl.gl.loadImage(
         moduleDirectory .. "/Custom Module/PFD/assets/backgrounds/attitude_bg.png"
+    ),
+    wings = sasl.gl.loadImage(
+        moduleDirectory .. "/Custom Module/PFD/assets/symbols/wings_static.png"
     )
 }
 
@@ -77,6 +80,13 @@ local pfdCanvasComponent = loadComponent("pfd_canvas", function ()
          sasl.gl.drawTexture(frames.pfd_frame, 0, 0, PFD_W, PFD_H, DRAW_COLOR)
 
          attitude.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
+
+         local wingW = 447
+         local wingH = 447
+         local wingX = PFD_W / 2 - wingW / 2
+         local wingY = PFD_H / 2 - wingH / 2 + 11
+         sasl.gl.drawTexture(sprites.wings, wingX, wingY, wingW, wingH, DRAW_COLOR)
+
          drawTapes()
     end
 end )
