@@ -1,13 +1,19 @@
-[EXAMPLE INFO]: Initializing...
-[EXAMPLE INFO]: [DISPLAY] Monitor 0: 0, 0, 1470, 956
-[EXAMPLE INFO]: Path to module: /Users/lukas/X-Plane 12/Aircraft/Laminar Research/Cirrus SR22/plugins/SASLFree/data/modules/main.lua
-[EXAMPLE INFO]: Loading module...
-[EXAMPLE INFO]: Scripts loading time: 0.0006
-[EXAMPLE INFO]: Module loaded
-[EXAMPLE WARN]: Enable/disable aircraft 3D panel usage explicitly (sasl.options.setAircraftPanelRendering)
-[EXAMPLE WARN]: Enable/disable 3D rendering explicitly (sasl.options.set3DRendering)
-[EXAMPLE WARN]: Enable/disable interactivity option explicitly (sasl.options.setInteractivity)
-[EXAMPLE INFO]: Initializing modules...
-[EXAMPLE INFO]: Modules initialization done
-[EXAMPLE INFO]: Disabling...
-[EXAMPLE INFO]: SASL plugin stopped...
+[A321-251N INFO]: Initializing...
+[A321-251N INFO]: [DISPLAY] Monitor 0: 0, 0, 1920, 1080
+[A321-251N INFO]: Path to module: /mnt/StorageB/SteamLibrary/steamapps/common/X-Plane 12/Aircraft/Laminar Research/Cessna 172 SP/plugins/SASLFree/data/modules/main.lua
+[A321-251N INFO]: Loading module...
+[A321-251N INFO]: [LUA]: requesting	/mnt/StorageB/SteamLibrary/steamapps/common/X-Plane 12/Aircraft/Laminar Research/Cessna 172 SP/plugins/SASLFree/data/modules/Custom Module/PFD/pfd 
+[A321-251N INFO]: [LUA]: requesting	/mnt/StorageB/SteamLibrary/steamapps/common/X-Plane 12/Aircraft/Laminar Research/Cessna 172 SP/plugins/SASLFree/data/modules/Custom Module/PFD/attitude 
+[A321-251N INFO]: [LUA]: requesting	/mnt/StorageB/SteamLibrary/steamapps/common/X-Plane 12/Aircraft/Laminar Research/Cessna 172 SP/plugins/SASLFree/data/modules/Custom Module/PFD/airspeed 
+[A321-251N INFO]: [LUA]: requesting	/mnt/StorageB/SteamLibrary/steamapps/common/X-Plane 12/Aircraft/Laminar Research/Cessna 172 SP/plugins/SASLFree/data/modules/Custom Module/PFD/altitude 
+[A321-251N INFO]: [LUA]: requesting	/mnt/StorageB/SteamLibrary/steamapps/common/X-Plane 12/Aircraft/Laminar Research/Cessna 172 SP/plugins/SASLFree/data/modules/Custom Module/PFD/flight_director 
+[A321-251N INFO]: [LUA]: requesting	/mnt/StorageB/SteamLibrary/steamapps/common/X-Plane 12/Aircraft/Laminar Research/Cessna 172 SP/plugins/SASLFree/data/modules/Custom Module/PFD/pfd_display 
+[A321-251N INFO]: [LUA]: requesting	/mnt/StorageB/SteamLibrary/steamapps/common/X-Plane 12/Aircraft/Laminar Research/Cessna 172 SP/plugins/SASLFree/data/modules/Custom Module/PFD/attitude 
+[A321-251N INFO]: Scripts loading time: 0.0125
+[A321-251N INFO]: Loading cursors...
+[A321-251N INFO]: Module loaded
+[A321-251N WARN]: Enable/disable aircraft 3D panel usage explicitly (sasl.options.setAircraftPanelRendering)
+[A321-251N WARN]: Enable/disable 3D rendering explicitly (sasl.options.set3DRendering)
+[A321-251N WARN]: Enable/disable interactivity option explicitly (sasl.options.setInteractivity)
+[A321-251N INFO]: Initializing modules...
+[A321-251N INFO]: Modules initialization done
