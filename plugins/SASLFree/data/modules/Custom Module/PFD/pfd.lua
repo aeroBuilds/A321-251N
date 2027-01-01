@@ -18,11 +18,11 @@ local pfd = {}
 
 -- PFD scripts to load, one by one, in order
 local pfdScripts = {
-    "Custom Module/PFD/attitude",
-    "Custom Module/PFD/airspeed",
-    "Custom Module/PFD/altitude",
-    "Custom Module/PFD/flight_director",
-    "Custom Module/PFD/pfd_display",
+    "Custom Module/PFD/elements/attitude",
+    "Custom Module/PFD/elements/airspeed",
+    "Custom Module/PFD/elements/altitude",
+    "Custom Module/PFD/elements/flight_director",
+    "Custom Module/PFD/display/pfd_display",
 }
 
 
@@ -34,7 +34,7 @@ local pfd_display = nil
 
 for _, script in ipairs(pfdScripts) do
     local mod = request(moduleDirectory .. "/" .. script)
-    if script == "Custom Module/PFD/pfd_display" then
+    if script == "Custom Module/PFD/display/pfd_display" then
         pfd_display = mod
     end
 end

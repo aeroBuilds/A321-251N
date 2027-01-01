@@ -52,11 +52,15 @@ local sprites = {
 }
 
 local attitude = request(
-    moduleDirectory .. "/Custom Module/PFD/attitude"
+    moduleDirectory .. "/Custom Module/PFD/elements/attitude"
 )
 
 local vs_display = request(
-    moduleDirectory .. "/Custom Module/PFD/vertical_speed"
+    moduleDirectory .. "/Custom Module/PFD/elements/vertical_speed"
+)
+
+local airspeed = request(
+    moduleDirectory .. "/Custom Module/PFD/elements/airspeed"
 )
 
 local UPDATE_INTERVAL = 1 / 60   -- 60 FPS attitude dataref update
@@ -88,10 +92,12 @@ local pfdCanvasComponent = loadComponent("pfd_canvas", function ()
          local wingW = 447
          local wingH = 447
          local wingX = PFD_W / 2 - wingW / 2
-         local wingY = PFD_H / 2 - wingH / 2 + 5.5
+         local wingY = PFD_H / 2 - wingH / 2 + 11
          sasl.gl.drawTexture(sprites.wings, wingX, wingY, wingW, wingH, DRAW_COLOR)
 
          drawTapes()
+
+         airspeed.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
 
          vs_display.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
     end
