@@ -18,8 +18,6 @@ local pfd = {}
 
 -- PFD scripts to load, one by one, in order
 local pfdScripts = {
-    "Custom Module/PFD/elements/attitude",
-    "Custom Module/PFD/elements/airspeed",
     "Custom Module/PFD/elements/altitude",
     "Custom Module/PFD/elements/flight_director",
     "Custom Module/PFD/display/pfd_display",

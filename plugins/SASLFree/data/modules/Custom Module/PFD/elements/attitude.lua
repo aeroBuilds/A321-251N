@@ -20,14 +20,11 @@ local rollProp = globalPropertyf("sim/flightmodel/position/phi")
 
 local pitchProp = globalPropertyf("sim/flightmodel/position/theta")
 
-local airspeedProp = globalPropertyf("sim/cockpit2/gauges/indicators/airspeed_kts_pilot")
-
 local PITCH_PIXELS_PER_DEGREE = 5.5
 
 function attitude_display.update()
     attitude_display.roll = get(rollProp)
     attitude_display.pitch = get(pitchProp)
-    attitude_display.airspeed = get(airspeedProp)
 end
 
 

@@ -68,7 +68,7 @@ local function fpm_to_offset(fpm)
     return 0.0
 end
 
-function vs_display.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
+function vs_display.draw()
     local fpm = get(verticalSpeedProp) or 0
 
     local absFpm = math.abs(fpm)

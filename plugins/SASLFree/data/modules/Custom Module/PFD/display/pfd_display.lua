@@ -85,7 +85,7 @@ local pfdCanvasComponent = loadComponent("pfd_canvas", function ()
     end
 
     function draw()
-         sasl.gl.drawTexture(frames.pfd_frame, 0, 0, PFD_W, PFD_H, DRAW_COLOR)
+        sasl.gl.drawTexture(frames.pfd_frame, 0, 0, PFD_W, PFD_H, DRAW_COLOR)
 
          attitude.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
 
@@ -97,9 +97,9 @@ local pfdCanvasComponent = loadComponent("pfd_canvas", function ()
 
          drawTapes()
 
-         airspeed.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
+         airspeed.draw()
 
-         vs_display.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
+         vs_display.draw()
     end
 end )
 

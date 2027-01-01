@@ -27,14 +27,12 @@ local PX_PER_KT = 2.875
 local MIN_KT = 30
 local WHITE = { 1, 1, 1, 1 }
 
-local speed = MIN_KT
-
 
 --*************************************************************************************--
 --**                                 MODULE FUNCTIONS                                **--
 --*************************************************************************************--
 
-function airspeed_display.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
+function airspeed_display.draw()
     local speed = math.max(MIN_KT, get(airspeedProp) or MIN_KT)
 
     sasl.gl.setClipArea(TAPE_X, TAPE_Y, TAPE_W, TAPE_H)
