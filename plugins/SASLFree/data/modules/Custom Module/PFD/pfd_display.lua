@@ -55,6 +55,10 @@ local attitude = request(
     moduleDirectory .. "/Custom Module/PFD/attitude"
 )
 
+local vs_display = request(
+    moduleDirectory .. "/Custom Module/PFD/vertical_speed"
+)
+
 local UPDATE_INTERVAL = 1 / 60   -- 60 FPS attitude dataref update
 local updateTimer = sasl.createTimer()
 sasl.startTimer(updateTimer)
@@ -84,10 +88,12 @@ local pfdCanvasComponent = loadComponent("pfd_canvas", function ()
          local wingW = 447
          local wingH = 447
          local wingX = PFD_W / 2 - wingW / 2
-         local wingY = PFD_H / 2 - wingH / 2 + 11
+         local wingY = PFD_H / 2 - wingH / 2 + 5.5
          sasl.gl.drawTexture(sprites.wings, wingX, wingY, wingW, wingH, DRAW_COLOR)
 
          drawTapes()
+
+         vs_display.draw(masks, sprites, PFD_W, PFD_H, DRAW_COLOR)
     end
 end )
 
